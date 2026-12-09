@@ -312,26 +312,22 @@ tbody:not(.ledger-hover-animated) .ledger-row--settlement-detail:hover .settleme
   border: 1px solid transparent;
 }
 
+/* Money direction is semantic (green for deposits, red for withdrawals); workflow badges stay brand-blue. */
 .badge-deposit {
-  background: rgba(16, 185, 129, 0.08);
-  color: var(--color-green);
-  border-color: rgba(16, 185, 129, 0.15);
+  background: rgba(var(--color-positive-rgb), 0.08);
+  color: var(--color-positive);
+  border-color: rgba(var(--color-positive-rgb), 0.18);
 }
 
 .badge-withdraw {
-  background: rgba(244, 63, 94, 0.08);
-  color: var(--color-magenta);
-  border-color: rgba(244, 63, 94, 0.15);
+  background: rgba(var(--color-negative-rgb), 0.08);
+  color: var(--color-negative);
+  border-color: rgba(var(--color-negative-rgb), 0.18);
 }
 
-.badge-valuation {
-  background: rgba(139, 92, 246, 0.08);
-  color: var(--color-purple);
-  border-color: rgba(139, 92, 246, 0.15);
-}
-
+.badge-valuation,
 .badge-transfer {
-  background: rgba(0, 153, 255, 0.08);
-  color: var(--color-cyan);
-  border-color: rgba(0, 153, 255, 0.15);
+  background: rgba(var(--color-primary-rgb), 0.06);
+  color: var(--color-primary);
+  border-color: var(--color-panel-border);
 }

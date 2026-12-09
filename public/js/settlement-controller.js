@@ -1,11 +1,18 @@
 (function () {
-  function init({ elements, api, modal, submission, getMembers, getState, loadAllData, showToast, showSubmissionSuccess, escapeHtml, formatMoney }) {
-    const {
-      btnReverseSettlement, settleGp, settleDate, settleRemark,
-      settlementPreviewModal, btnPreviewSettlement, settlementPreviewSubtitle,
-      settlementPreviewSummary, settlementPreviewBody, settlementPreviewFeeHeading, btnConfirmSettlement,
-      formSettlement
-    } = elements;
+  function init({ elements = {}, api, modal, submission, getMembers, getState, loadAllData, showToast, showSubmissionSuccess, escapeHtml, formatMoney }) {
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const btnReverseSettlement = el('btnReverseSettlement', 'btn-reverse-settlement');
+    const settleGp = el('settleGp', 'settle-gp');
+    const settleDate = el('settleDate', 'settle-date');
+    const settleRemark = el('settleRemark', 'settle-remark');
+    const settlementPreviewModal = el('settlementPreviewModal', 'settlement-preview-modal');
+    const btnPreviewSettlement = el('btnPreviewSettlement', 'btn-preview-settlement');
+    const settlementPreviewSubtitle = el('settlementPreviewSubtitle', 'settlement-preview-subtitle');
+    const settlementPreviewSummary = el('settlementPreviewSummary', 'settlement-preview-summary');
+    const settlementPreviewBody = el('settlementPreviewBody', 'settlement-preview-body');
+    const settlementPreviewFeeHeading = el('settlementPreviewFeeHeading', 'settlement-preview-fee-heading');
+    const btnConfirmSettlement = el('btnConfirmSettlement', 'btn-confirm-settlement');
+    const formSettlement = el('formSettlement', 'form-settlement');
     const Api = api;
     const { open: openModal, close: closeModal } = modal;
     const { runOnce: submitOnce } = submission;

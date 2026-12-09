@@ -116,13 +116,6 @@ body.theme-dark .glass-tooltip {
   --glass-tooltip-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
 
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .glass-tooltip {
-    --glass-tooltip-border: rgba(255, 255, 255, 0.16);
-    --glass-tooltip-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-  }
-}
-
 /* Both right-hand panels live inside .layout-right and share the page gutter. */
 .layout-right .operations-panel {
   flex: 0 0 auto;

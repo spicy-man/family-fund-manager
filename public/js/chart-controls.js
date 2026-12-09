@@ -1,12 +1,17 @@
 (function () {
   function init({
-    elements, chartRenderer, segmentedControl, renderLedger, renderCharts,
+    elements = {}, chartRenderer, segmentedControl, renderLedger, renderCharts,
     getNavTrendChart, getRenderTrendStats, setActiveTimeSlice
   }) {
-    const {
-      filterMember, filterType, chkCompNav, chkCompAssets,
-      chkCompSp500, chkCompNdx, chkCompCustom, chkCompCustom2
-    } = elements;
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const filterMember = el('filterMember', 'filter-member');
+    const filterType = el('filterType', 'filter-type');
+    const chkCompNav = el('chkCompNav', 'chk-comp-nav');
+    const chkCompAssets = el('chkCompAssets', 'chk-comp-assets');
+    const chkCompSp500 = el('chkCompSp500', 'chk-comp-sp500');
+    const chkCompNdx = el('chkCompNdx', 'chk-comp-ndx');
+    const chkCompCustom = el('chkCompCustom', 'chk-comp-custom');
+    const chkCompCustom2 = el('chkCompCustom2', 'chk-comp-custom-2');
     const activateSegmentOption = segmentedControl.activate.bind(segmentedControl);
 
     // 流水筛选

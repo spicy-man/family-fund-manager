@@ -28,27 +28,32 @@
     });
   }
 
-  function init({ elements, api, modal, loadAllData, showToast }) {
+  function init({ elements = {}, api, modal, loadAllData, showToast }) {
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
     const slots = [
       {
-        button: elements.btnConfigCustomBenchmark,
-        checkbox: elements.chkCompCustom,
-        label: elements.customBenchmarkLabel,
-        labelText: elements.customBenchmarkLabelText
+        button: el('btnConfigCustomBenchmark', 'btn-config-custom-benchmark'),
+        checkbox: el('chkCompCustom', 'chk-comp-custom'),
+        label: el('customBenchmarkLabel', 'custom-benchmark-label'),
+        labelText: el('customBenchmarkLabelText', 'custom-benchmark-label-text')
       },
       {
-        button: elements.btnConfigCustomBenchmark2,
-        checkbox: elements.chkCompCustom2,
-        label: elements.customBenchmarkLabel2,
-        labelText: elements.customBenchmarkLabelText2
+        button: el('btnConfigCustomBenchmark2', 'btn-config-custom-benchmark-2'),
+        checkbox: el('chkCompCustom2', 'chk-comp-custom-2'),
+        label: el('customBenchmarkLabel2', 'custom-benchmark-label-2'),
+        labelText: el('customBenchmarkLabelText2', 'custom-benchmark-label-text-2')
       }
     ];
     refs = { elements, api, modal, loadAllData, showToast, slots };
-    const {
-      customBenchmarkModal, btnCloseCustomBenchmarkModal, customBenchmarkModalTitle,
-      customBenchmarkName, customBenchmarkComponents, customBenchmarkTotal,
-      btnAddCustomBenchmarkRow, btnSaveCustomBenchmark, btnRemoveCustomBenchmark
-    } = elements;
+    const customBenchmarkModal = el('customBenchmarkModal', 'custom-benchmark-modal');
+    const btnCloseCustomBenchmarkModal = el('btnCloseCustomBenchmarkModal', 'btn-close-custom-benchmark-modal');
+    const customBenchmarkModalTitle = el('customBenchmarkModalTitle', 'custom-benchmark-modal-title');
+    const customBenchmarkName = el('customBenchmarkName', 'custom-benchmark-name');
+    const customBenchmarkComponents = el('customBenchmarkComponents', 'custom-benchmark-components');
+    const customBenchmarkTotal = el('customBenchmarkTotal', 'custom-benchmark-total');
+    const btnAddCustomBenchmarkRow = el('btnAddCustomBenchmarkRow', 'btn-add-custom-benchmark-row');
+    const btnSaveCustomBenchmark = el('btnSaveCustomBenchmark', 'btn-save-custom-benchmark');
+    const btnRemoveCustomBenchmark = el('btnRemoveCustomBenchmark', 'btn-remove-custom-benchmark');
 
     modal.bindAccessible(customBenchmarkModal, btnCloseCustomBenchmarkModal);
 

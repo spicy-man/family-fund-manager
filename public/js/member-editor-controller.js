@@ -1,7 +1,9 @@
 (function () {
-  function create({ elements, api, getMembers, setMembers, getState, checkIfDark, loadAllData, showToast,
+  function create({ elements = {}, api, getMembers, setMembers, getState, checkIfDark, loadAllData, showToast,
     ui: { escapeHtml, getAvatarText, getMemberAvatarColor } }) {
-    const { gpSetupWarning, elMembersEditList } = elements;
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const gpSetupWarning = el('gpSetupWarning', 'gp-setup-warning');
+    const elMembersEditList = el('elMembersEditList', 'members-edit-list');
     let savingNames = false;
     let activeWrites = 0;
     let renderedIds = [];

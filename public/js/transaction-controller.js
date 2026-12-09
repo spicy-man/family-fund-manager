@@ -1,14 +1,37 @@
 (function () {
-  function init({ elements, api, submission, getPreviewToken = () => undefined, resetDefaultDates, loadAllData, showToast, showSubmissionSuccess, closeModal, getLatestValuationDate, formatMoney }) {
-    const {
-      txDate, tfDate, valDate, editDate, editEventType,
-      tfAmount, tfRate, tfCnhDisplay, inputCnhRate,
-      formTransfer, tfFromMember, tfToMember, tfRemark,
-      editAmount, editCnhAmount, formEditEvent, editEventId,
-      editRemark, editMember, editFromMember, editToMember,
-      editCnhRate, editEventModal, formTransaction, elTxMember,
-      txAmount, txCnhAmount, txRemark, formValuation, valTotalNav, valRemark
-    } = elements;
+  function init({ elements = {}, api, submission, getPreviewToken = () => undefined, resetDefaultDates, loadAllData, showToast, showSubmissionSuccess, closeModal, getLatestValuationDate, formatMoney }) {
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const txDate = el('txDate', 'tx-date');
+    const tfDate = el('tfDate', 'tf-date');
+    const valDate = el('valDate', 'val-date');
+    const editDate = el('editDate', 'edit-date');
+    const editEventType = el('editEventType', 'edit-event-type');
+    const tfAmount = el('tfAmount', 'tf-amount');
+    const tfRate = el('tfRate', 'tf-rate');
+    const tfCnhDisplay = el('tfCnhDisplay', 'tf-cnh-display');
+    const inputCnhRate = el('inputCnhRate', 'input-cnh-rate');
+    const formTransfer = el('formTransfer', 'form-transfer');
+    const tfFromMember = el('tfFromMember', 'tf-from-member');
+    const tfToMember = el('tfToMember', 'tf-to-member');
+    const tfRemark = el('tfRemark', 'tf-remark');
+    const editAmount = el('editAmount', 'edit-amount');
+    const editCnhAmount = el('editCnhAmount', 'edit-cnh-amount');
+    const formEditEvent = el('formEditEvent', 'form-edit-event');
+    const editEventId = el('editEventId', 'edit-event-id');
+    const editRemark = el('editRemark', 'edit-remark');
+    const editMember = el('editMember', 'edit-member');
+    const editFromMember = el('editFromMember', 'edit-from-member');
+    const editToMember = el('editToMember', 'edit-to-member');
+    const editCnhRate = el('editCnhRate', 'edit-cnh-rate');
+    const editEventModal = el('editEventModal', 'edit-event-modal');
+    const formTransaction = el('formTransaction', 'form-transaction');
+    const elTxMember = el('elTxMember', 'tx-member');
+    const txAmount = el('txAmount', 'tx-amount');
+    const txCnhAmount = el('txCnhAmount', 'tx-cnh-amount');
+    const txRemark = el('txRemark', 'tx-remark');
+    const formValuation = el('formValuation', 'form-valuation');
+    const valTotalNav = el('valTotalNav', 'val-total-nav');
+    const valRemark = el('valRemark', 'val-remark');
     const Api = api;
     const { runOnce: submitOnce } = submission;
 

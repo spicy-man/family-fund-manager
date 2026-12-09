@@ -71,159 +71,46 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --- DOM 元素定义 ---
-  const elSystemTime = document.getElementById('system-time');
+  const $ = id => document.getElementById(id);
+  const elSystemTime = $('system-time');
   const themeBtns = document.querySelectorAll('[data-theme-btn]');
   const themeSelectorGroup = document.querySelector('.theme-selector-group');
-  const memberViewTabs = document.querySelector('.tab-buttons');
-  const btnPrivacyToggle = document.getElementById('btn-privacy-toggle');
-  const btnSettlementPrivacyToggle = document.getElementById('btn-settlement-privacy-toggle');
-  const onboardingModal = document.getElementById('onboarding-modal');
-  const btnStartLedger = document.getElementById('btn-start-ledger');
-
-  // Dashboard Metrics
-  const elFundTotalNav = document.getElementById('fund-total-nav');
-  const elFundTotalShares = document.getElementById('fund-total-shares');
-  const elFundNavPerShare = document.getElementById('fund-nav-per-share');
-  const elNavIndicator = document.getElementById('nav-indicator');
-  const elFundActiveProfitRate = document.getElementById('fund-active-profit-rate');
-  const elFundActiveProfitRateSub = document.getElementById('fund-active-profit-rate-sub');
-  const activeReturnCard = document.getElementById('active-return-card');
-  const returnDetailsModal = document.getElementById('return-details-modal');
-  const btnCloseReturnDetails = document.getElementById('btn-close-return-details');
-  const assetsDetailsPrincipal = document.getElementById('assets-details-principal');
-  const assetsDetailsActiveProfit = document.getElementById('assets-details-active-profit');
-  const assetsDetailsHistoryProfit = document.getElementById('assets-details-history-profit');
-  const assetsDetailsTotalDeposit = document.getElementById('assets-details-total-deposit');
-  const assetsDetailsTotalWithdraw = document.getElementById('assets-details-total-withdraw');
-  const assetsDetailsExitedPrincipal = document.getElementById('assets-details-exited-principal');
-  const assetsDetailsExitedProfit = document.getElementById('assets-details-exited-profit');
-  const assetsDetailsWithdrawCheck = document.getElementById('assets-details-withdraw-check');
-  const assetsDetailsProfitCheck = document.getElementById('assets-details-profit-check');
-
-  // Dynamic Containers
-  const elMembersGridContainer = document.getElementById('members-grid-container');
-  const elTxMember = document.getElementById('tx-member');
-  const filterMember = document.getElementById('filter-member');
-
-  // Trend Comparison Checkboxes
-  const chkCompNav = document.getElementById('chk-comp-nav');
-  const chkCompAssets = document.getElementById('chk-comp-assets');
-  const chkCompSp500 = document.getElementById('chk-comp-sp500');
-  const chkCompNdx = document.getElementById('chk-comp-ndx');
-  const chkCompCustom = document.getElementById('chk-comp-custom');
-  const chkCompCustom2 = document.getElementById('chk-comp-custom-2');
-  const customBenchmarkLabel = document.getElementById('custom-benchmark-label');
-  const customBenchmarkLabelText = document.getElementById('custom-benchmark-label-text');
-  const customBenchmarkLabel2 = document.getElementById('custom-benchmark-label-2');
-  const customBenchmarkLabelText2 = document.getElementById('custom-benchmark-label-text-2');
-  const btnConfigCustomBenchmark = document.getElementById('btn-config-custom-benchmark');
-  const btnConfigCustomBenchmark2 = document.getElementById('btn-config-custom-benchmark-2');
-  const elTrendStatsGrid = document.getElementById('trend-stats-grid');
-
-  // Operation Tabs & Forms
-  const btnTabTx = document.getElementById('tab-btn-tx');
-  const btnTabVal = document.getElementById('tab-btn-val');
-  const btnTabTf = document.getElementById('tab-btn-tf');
-  const btnTabSettle = document.getElementById('tab-btn-settle');
+  const elFundTotalNav = $('fund-total-nav');
+  const elFundTotalShares = $('fund-total-shares');
+  const elFundNavPerShare = $('fund-nav-per-share');
+  const elNavIndicator = $('nav-indicator');
+  const elFundActiveProfitRate = $('fund-active-profit-rate');
+  const elFundActiveProfitRateSub = $('fund-active-profit-rate-sub');
+  const elMembersGridContainer = $('members-grid-container');
+  const elTxMember = $('tx-member');
+  const filterMember = $('filter-member');
+  const filterType = $('filter-type');
+  const ledgerTbody = $('ledger-tbody');
+  const chkCompNav = $('chk-comp-nav');
+  const chkCompAssets = $('chk-comp-assets');
+  const chkCompSp500 = $('chk-comp-sp500');
+  const chkCompNdx = $('chk-comp-ndx');
+  const chkCompCustom = $('chk-comp-custom');
+  const chkCompCustom2 = $('chk-comp-custom-2');
+  const elTrendStatsGrid = $('trend-stats-grid');
   const operationTabs = document.querySelector('.operation-tabs');
   const operationPanel = document.querySelector('.operations-panel');
-  const formTransaction = document.getElementById('form-transaction');
-  const formValuation = document.getElementById('form-valuation');
-  const formTransfer = document.getElementById('form-transfer');
-  const formSettlement = document.getElementById('form-settlement');
-
-  // Form elements
-  const txAmount = document.getElementById('tx-amount');
-  const txDate = document.getElementById('tx-date');
-  const txRemark = document.getElementById('tx-remark');
-  const valTotalNav = document.getElementById('val-total-nav');
-  const valDate = document.getElementById('val-date');
-  const valRemark = document.getElementById('val-remark');
-
-  // Transfer form elements
-  const tfFromMember = document.getElementById('tf-from-member');
-  const tfToMember = document.getElementById('tf-to-member');
-  const tfAmount = document.getElementById('tf-amount');
-  const tfRate = document.getElementById('tf-rate');
-  const tfCnhDisplay = document.getElementById('tf-cnh-display');
-  const tfDate = document.getElementById('tf-date');
-  const tfRemark = document.getElementById('tf-remark');
-  const settleGp = document.getElementById('settle-gp');
-  const settleDate = document.getElementById('settle-date');
-  const settleRemark = document.getElementById('settle-remark');
-  const btnPreviewSettlement = document.getElementById('btn-preview-settlement');
-  const btnConfirmSettlement = document.getElementById('btn-confirm-settlement');
-  const btnReverseSettlement = document.getElementById('btn-reverse-settlement');
-  const settlementPreviewModal = document.getElementById('settlement-preview-modal');
-  const btnCloseSettlementPreview = document.getElementById('btn-close-settlement-preview');
-  const btnCancelSettlement = document.getElementById('btn-cancel-settlement');
-  const settlementPreviewSubtitle = document.getElementById('settlement-preview-subtitle');
-  const settlementPreviewSummary = document.getElementById('settlement-preview-summary');
-  const settlementPreviewBody = document.getElementById('settlement-preview-body');
-  const settlementPreviewFeeHeading = document.getElementById('settlement-preview-fee-heading');
-
-  // Fund Governance Principles Modal
-  const principlesModal = document.getElementById('principles-modal');
-  const btnClosePrinciplesModal = document.getElementById('btn-close-principles-modal');
-
-  // Ledger Filter & Body
-  const filterType = document.getElementById('filter-type');
-  const ledgerTbody = document.getElementById('ledger-tbody');
-
-  // Backup Modal
-  const backupModal = document.getElementById('backup-modal');
-  const btnCloseModal = document.getElementById('btn-close-modal');
-  const btnTriggerUpload = document.getElementById('btn-trigger-upload');
-  const fileImport = document.getElementById('file-import');
-  const fileNameLabel = document.getElementById('file-name-label');
-  const btnConfirmImport = document.getElementById('btn-confirm-import');
-
-  // Edit Event Modal
-  const editEventModal = document.getElementById('edit-event-modal');
-  const btnCloseEditModal = document.getElementById('btn-close-edit-modal');
-  const formEditEvent = document.getElementById('form-edit-event');
-  const editEventId = document.getElementById('edit-event-id');
-  const editEventType = document.getElementById('edit-event-type');
-  const editMember = document.getElementById('edit-member');
-  const editAmount = document.getElementById('edit-amount');
-  const editCnhAmount = document.getElementById('edit-cnh-amount');
-  const editDate = document.getElementById('edit-date');
-  const editRemark = document.getElementById('edit-remark');
-  const txCnhAmount = document.getElementById('tx-cnh-amount');
-  const inputCnhRate = document.getElementById('input-cnh-rate');
-
-  // Edit Transfer elements
-  const editFromMember = document.getElementById('edit-from-member');
-  const editToMember = document.getElementById('edit-to-member');
-  const editCnhRate = document.getElementById('edit-cnh-rate');
-
-  // Member Management Modal
-  const memberModal = document.getElementById('member-modal');
-  const btnCloseMemberModal = document.getElementById('btn-close-member-modal');
-  const btnSaveMemberSettings = document.getElementById('btn-save-member-settings');
-  const formAddMember = document.getElementById('form-add-member');
-  const newMemberName = document.getElementById('new-member-name');
-  const elMembersEditList = document.getElementById('members-edit-list');
-  const gpSetupWarning = document.getElementById('gp-setup-warning');
-
-  // Ticker Config Modal
-  const btnConfigTickers = document.getElementById('btn-config-tickers');
-  const btnRefreshTickers = document.getElementById('btn-refresh-tickers');
-  const tickerConfigModal = document.getElementById('ticker-config-modal');
-  const btnCloseTickerConfigModal = document.getElementById('btn-close-ticker-config-modal');
-  const tickerConfigList = document.getElementById('ticker-config-list');
-  const btnAddTickerRow = document.getElementById('btn-add-ticker-row');
-  const btnSaveTickerConfig = document.getElementById('btn-save-ticker-config');
-
-  const customBenchmarkModal = document.getElementById('custom-benchmark-modal');
-  const customBenchmarkModalTitle = document.getElementById('custom-benchmark-modal-title');
-  const btnCloseCustomBenchmarkModal = document.getElementById('btn-close-custom-benchmark-modal');
-  const customBenchmarkName = document.getElementById('custom-benchmark-name');
-  const customBenchmarkComponents = document.getElementById('custom-benchmark-components');
-  const customBenchmarkTotal = document.getElementById('custom-benchmark-total');
-  const btnAddCustomBenchmarkRow = document.getElementById('btn-add-custom-benchmark-row');
-  const btnSaveCustomBenchmark = document.getElementById('btn-save-custom-benchmark');
-  const btnRemoveCustomBenchmark = document.getElementById('btn-remove-custom-benchmark');
+  const formTransaction = $('form-transaction');
+  const formValuation = $('form-valuation');
+  const formTransfer = $('form-transfer');
+  const formSettlement = $('form-settlement');
+  const txDate = $('tx-date');
+  const valDate = $('val-date');
+  const tfDate = $('tf-date');
+  const settleDate = $('settle-date');
+  const tfFromMember = $('tf-from-member');
+  const tfToMember = $('tf-to-member');
+  const settleGp = $('settle-gp');
+  const editMember = $('edit-member');
+  const editFromMember = $('edit-from-member');
+  const editToMember = $('edit-to-member');
+  const inputCnhRate = $('input-cnh-rate');
+  const memberModal = $('member-modal');
 
   const { switchTo: switchOperationView, animateChange: animateOperationChange } = window.FundOperationPanel.create({
     panel: operationPanel,
@@ -240,12 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     onSelect: (_theme, button) => showToast(`已切换至 ${button.textContent.trim()} 模式`, 'success')
   });
   const checkIfDark = () => themeController.isDark();
-  const settingsController = window.FundSettingsController.create({
-    elements: {
-      privacyButtons: [document.getElementById('btn-overview-privacy-toggle'), btnPrivacyToggle, btnSettlementPrivacyToggle, document.getElementById('btn-statement-privacy-toggle'), document.getElementById('tx-trial-privacy-toggle'), document.getElementById('tf-trial-privacy-toggle')]
-    },
-    showToast
-  });
+  const settingsController = window.FundSettingsController.create({ showToast });
 
   // --- 初始化运行 ---
   window.FundDateTime.startClock(elSystemTime);
@@ -268,15 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function initControllers() {
     disposalTrial = window.FundDisposalTrial.init({ api: Api, formatMoney, animateOperationChange });
     formController = window.FundTransactionController.init({
-      elements: {
-        txDate, tfDate, valDate, editDate, editEventType,
-        tfAmount, tfRate, tfCnhDisplay, inputCnhRate,
-        formTransfer, tfFromMember, tfToMember, tfRemark,
-        editAmount, editCnhAmount, formEditEvent, editEventId,
-        editRemark, editMember, editFromMember, editToMember,
-        editCnhRate, editEventModal, formTransaction, elTxMember,
-        txAmount, txCnhAmount, txRemark, formValuation, valTotalNav, valRemark
-      },
       api: Api,
       submission: window.FundSubmission,
       getPreviewToken: prefix => disposalTrial.token(prefix),
@@ -290,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     memberEditor = window.FundMemberEditor.create({
-      elements: { gpSetupWarning, elMembersEditList },
       api: Api,
       getMembers: () => membersList,
       setMembers: value => { membersList = value; },
@@ -301,8 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ui: { escapeHtml, getAvatarText, getMemberAvatarColor }
     });
     ledgerActions = window.FundLedgerActions.create({
-      elements: { ledgerTbody, editEventId, editEventType, editDate, editRemark, editMember,
-        editAmount, editCnhAmount, editFromMember, editToMember, editCnhRate, editEventModal },
       api: Api,
       getState: () => appState,
       loadAllData,
@@ -315,10 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const managementController = window.FundManagementController.init({
-      elements: {
-        memberModal, backupModal, formAddMember, newMemberName,
-        btnTriggerUpload, fileImport, fileNameLabel, btnConfirmImport
-      },
       api: Api,
       modal: window.FundModal,
       loadAllData,
@@ -326,37 +192,16 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast
     });
     onboardingController = window.FundOnboarding.init({
-      elements: { onboardingModal, btnStartLedger,
-        btnSwitchLedger: document.getElementById('btn-onboarding-switch-ledger'),
-        ledgerSelect: document.getElementById('ledger-select') },
       modal: window.FundModal,
       management: managementController,
       isDemoMode: window.FundDemoMode?.enabled === true
     });
 
-    window.FundMetricDetails.bind(activeReturnCard, returnDetailsModal, btnCloseReturnDetails);
-    window.FundMetricDetails.bind(
-      document.getElementById('assets-details-card'),
-      document.getElementById('assets-details-popover'),
-      document.getElementById('btn-close-assets-details')
-    );
-    window.FundMetricDetails.bind(
-      document.getElementById('nav-details-card'),
-      document.getElementById('nav-details-popover'),
-      document.getElementById('btn-close-nav-details')
-    );
+    window.FundMetricDetails.bind($('active-return-card'), $('return-details-modal'), $('btn-close-return-details'));
+    window.FundMetricDetails.bind($('assets-details-card'), $('assets-details-popover'), $('btn-close-assets-details'));
+    window.FundMetricDetails.bind($('nav-details-card'), $('nav-details-popover'), $('btn-close-nav-details'));
 
     window.FundAppShell.init({
-      elements: {
-        backupModal, btnCloseModal, principlesModal, btnClosePrinciplesModal,
-        memberModal, btnCloseMemberModal, btnSaveMemberSettings,
-        editEventModal, btnCloseEditModal, tickerConfigModal, btnCloseTickerConfigModal,
-        settlementPreviewModal, btnCloseSettlementPreview, btnCancelSettlement,
-        memberViewTabs, membersGridContainer: elMembersGridContainer,
-        btnTabTx, btnTabVal, btnTabTf, btnTabSettle,
-        formTransaction, formValuation, formTransfer, formSettlement,
-        inputCnhRate, tfRate
-      },
       saveMemberSettings: () => memberEditor.savePendingNames(),
       modal: window.FundModal,
       segmentedControl: window.FundSegmentedControl,
@@ -368,12 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.FundSettlementController.init({
-      elements: {
-        btnReverseSettlement, settleGp, settleDate, settleRemark,
-        settlementPreviewModal, btnPreviewSettlement, settlementPreviewSubtitle,
-        settlementPreviewSummary, settlementPreviewBody, settlementPreviewFeeHeading, btnConfirmSettlement,
-        formSettlement
-      },
       api: Api,
       modal: window.FundModal,
       submission: window.FundSubmission,
@@ -386,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
       formatMoney
     });
     window.FundChartControls.init({
-      elements: { filterMember, filterType, chkCompNav, chkCompAssets, chkCompSp500, chkCompNdx, chkCompCustom, chkCompCustom2 },
       chartRenderer: window.FundChartRenderer,
       segmentedControl: window.FundSegmentedControl,
       renderLedger,
@@ -397,10 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.FundTickerConfig.init({
-      elements: {
-        btnRefreshTickers, btnConfigTickers, tickerConfigModal,
-        tickerConfigList, btnAddTickerRow, btnSaveTickerConfig
-      },
       api: Api,
       modal: window.FundModal,
       escapeHtml,
@@ -409,14 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.FundCustomBenchmark.init({
-      elements: {
-        chkCompCustom, customBenchmarkLabel, customBenchmarkLabelText,
-        chkCompCustom2, customBenchmarkLabel2, customBenchmarkLabelText2,
-        btnConfigCustomBenchmark, btnConfigCustomBenchmark2,
-        customBenchmarkModal, customBenchmarkModalTitle, btnCloseCustomBenchmarkModal,
-        customBenchmarkName, customBenchmarkComponents, customBenchmarkTotal,
-        btnAddCustomBenchmarkRow, btnSaveCustomBenchmark, btnRemoveCustomBenchmark
-      },
       api: Api,
       modal: window.FundModal,
       loadAllData,
@@ -479,67 +305,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 动态构建下拉选择菜单（出入金登记、流水筛选、转让选择）
+  function setSelectOptions(select, html, validIds, fallbackValue) {
+    const previous = select.value;
+    select.innerHTML = html;
+    if (previous && validIds.has(previous)) select.value = previous;
+    else if (fallbackValue !== undefined) select.value = fallbackValue;
+  }
+
   function populateDynamicSelectors() {
-    // 1. 出入金登记选择框
-    const savedTxVal = elTxMember.value;
     const lpMembers = membersList.filter(member => member.roles?.lp !== false);
-    elTxMember.innerHTML = lpMembers.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
-    if (savedTxVal && lpMembers.some(m => m.id === savedTxVal)) {
-      elTxMember.value = savedTxVal;
-    }
-
-    // 1.2. 转让出让方与受让方选择框
-    const savedTfFromVal = tfFromMember.value;
-    const savedTfToVal = tfToMember.value;
+    const allIds = new Set(membersList.map(m => m.id));
+    const lpIds = new Set(lpMembers.map(m => m.id));
     const membersOptionsHtml = membersList.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('');
-    tfFromMember.innerHTML = membersOptionsHtml;
-    tfToMember.innerHTML = membersOptionsHtml;
-    const savedGp = settleGp.value;
+
+    setSelectOptions(elTxMember, lpMembers.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join(''), lpIds);
+    setSelectOptions(tfFromMember, membersOptionsHtml, allIds, membersList[0]?.id);
+    setSelectOptions(tfToMember, membersOptionsHtml, allIds, membersList[1]?.id);
+
     const settlementGps = membersList.filter(member => member.primaryGp);
-    settleGp.innerHTML = settlementGps.map(member => `<option value="${escapeHtml(member.id)}">${escapeHtml(member.name)}（主GP）</option>`).join('');
-    const primaryGp = settlementGps[0];
-    if (primaryGp) settleGp.value = primaryGp.id;
-    else if (savedGp && settlementGps.some(member => member.id === savedGp)) settleGp.value = savedGp;
-    if (savedTfFromVal && membersList.some(m => m.id === savedTfFromVal)) {
-      tfFromMember.value = savedTfFromVal;
-    } else if (membersList.length > 0) {
-      tfFromMember.value = membersList[0].id;
-    }
-    if (savedTfToVal && membersList.some(m => m.id === savedTfToVal)) {
-      tfToMember.value = savedTfToVal;
-    } else if (membersList.length > 1) {
-      tfToMember.value = membersList[1].id;
-    }
+    setSelectOptions(settleGp, settlementGps.map(member => `<option value="${escapeHtml(member.id)}">${escapeHtml(member.name)}（主GP）</option>`).join(''),
+      new Set(settlementGps.map(m => m.id)), settlementGps[0]?.id);
 
-    // 1.5. 编辑账目成员选择框
-    const savedEditVal = editMember.value;
-    editMember.innerHTML = membersOptionsHtml;
-    if (savedEditVal && membersList.some(m => m.id === savedEditVal)) {
-      editMember.value = savedEditVal;
-    }
+    setSelectOptions(editMember, membersOptionsHtml, allIds);
+    setSelectOptions(editFromMember, membersOptionsHtml, allIds);
+    setSelectOptions(editToMember, membersOptionsHtml, allIds);
 
-    // 1.6. 编辑划转成员选择框
-    const savedEditFromVal = editFromMember.value;
-    const savedEditToVal = editToMember.value;
-    editFromMember.innerHTML = membersOptionsHtml;
-    editToMember.innerHTML = membersOptionsHtml;
-    if (savedEditFromVal && membersList.some(m => m.id === savedEditFromVal)) {
-      editFromMember.value = savedEditFromVal;
-    }
-    if (savedEditToVal && membersList.some(m => m.id === savedEditToVal)) {
-      editToMember.value = savedEditToVal;
-    }
-
-    // 2. 流水筛选框 (保留“所有流水”及“系统估值”，动态插入成员)
     const savedFilterVal = filterMember.value;
     filterMember.innerHTML = `
       <option value="all">所有流水对象</option>
-      ${membersList.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`).join('')}
+      ${membersOptionsHtml}
       <option value="system">系统/估值</option>
     `;
-    if (savedFilterVal) {
-      filterMember.value = savedFilterVal;
-    }
+    if (savedFilterVal) filterMember.value = savedFilterVal;
 
     window.FundCustomSelect?.refresh();
   }
@@ -556,7 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.FundCountUp.render(elFundNavPerShare, s.navPerShare, value => value.toFixed(4), animateMetrics);
-    // 根据单位净值更新颜色指示器
     elFundNavPerShare.className = 'metric-value font-outfit privacy-sensitive';
 
     const latestValuationDate = appState.events
@@ -598,51 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : cnhActiveRate >= 0 ? 'text-green' : 'text-magenta';
     elFundActiveProfitRateSub.innerHTML = `<span class="metric-inline" title="当前人民币估值相对尚未退出人民币本金的收益率，包含汇率变动影响"><span>CNH在管收益率（含汇率）</span><strong class="${cnhActiveRateClass}">${cnhActiveRateText}</strong></span>`;
 
-    const signedRate = rate => `${rate > 0 ? '+' : ''}${rate.toFixed(2)}%`;
-    const signedMoney = amount => `${amount >= 0 ? '+' : '-'}$${formatMoney(Math.abs(amount))}`;
-    assetsDetailsPrincipal.textContent = `$${formatMoney(s.remainingPrincipal)}`;
-    assetsDetailsActiveProfit.textContent = signedMoney(s.activeProfit);
-    assetsDetailsActiveProfit.className = `privacy-sensitive ${s.activeProfit >= 0 ? 'text-green' : 'text-magenta'}`;
-    document.getElementById('assets-details-total').textContent = `$${formatMoney(s.totalNAV)}`;
-    document.getElementById('assets-details-cnh').textContent = `≈ ¥${formatMoney(s.cnhTotalNAV)}`;
-    document.getElementById('assets-details-rate').textContent = `1 USD = ${s.cnhRate.toFixed(4)} CNH`;
-    document.getElementById('assets-details-valuation-date').textContent = latestValuationDate || '暂无估值';
-    const activeProfitOperator = s.activeProfit >= 0 ? '+' : '−';
-    const assetsDetailsCheck = document.getElementById('assets-details-check');
-    assetsDetailsCheck.textContent = `$${formatMoney(s.totalNAV)} = $${formatMoney(s.remainingPrincipal)} ${activeProfitOperator} $${formatMoney(Math.abs(s.activeProfit))}`;
-    const assetsRoundingCents = Math.round(s.totalNAV * 100) - Math.round(s.remainingPrincipal * 100) - Math.round(s.activeProfit * 100);
-    if (assetsRoundingCents !== 0) {
-      assetsDetailsCheck.textContent += ` ${assetsRoundingCents > 0 ? '+' : '−'} $${formatMoney(Math.abs(assetsRoundingCents) / 100)}（分位舍入差）`;
-    }
-    const renderRate = (id, rate) => {
-      const element = document.getElementById(id);
-      element.textContent = rate === null ? '—' : signedRate(rate);
-      element.className = `privacy-sensitive${rate === null ? '' : rate >= 0 ? ' text-green' : ' text-magenta'}`;
-    };
-    renderRate('return-details-active-rate', activeRate);
-    renderRate('return-details-cnh-active-rate', cnhActiveRate);
-    renderRate('return-details-history-rate', s.totalDeposit > 0 ? s.profitRate : null);
-    renderRate('return-details-cnh-history-rate', s.cnhTotalDeposit > 0 ? s.cnhProfitRate : null);
-    document.getElementById('assets-details-cnh-history-profit').textContent = `CNH累计收益（含汇率）：${s.cnhProfit >= 0 ? '+' : '−'}¥${formatMoney(Math.abs(s.cnhProfit))}`;
-    assetsDetailsHistoryProfit.textContent = signedMoney(s.profit);
-    assetsDetailsHistoryProfit.className = `privacy-sensitive ${s.profit >= 0 ? 'text-green' : 'text-magenta'}`;
-    assetsDetailsTotalDeposit.textContent = `$${formatMoney(s.totalDeposit)}`;
-    assetsDetailsTotalWithdraw.textContent = `$${formatMoney(s.totalWithdraw)}`;
-    // Reconcile the displayed cents, avoiding floating-point subtraction noise.
-    const exitedPrincipalCents = Math.round(s.totalDeposit * 100) - Math.round(s.remainingPrincipal * 100);
-    const exitedProfitCents = Math.round(s.totalWithdraw * 100) - exitedPrincipalCents;
-    const exitedPrincipal = exitedPrincipalCents / 100;
-    const exitedProfit = exitedProfitCents / 100;
-    assetsDetailsExitedPrincipal.textContent = `$${formatMoney(exitedPrincipal)}`;
-    assetsDetailsExitedProfit.textContent = signedMoney(exitedProfit);
-    assetsDetailsExitedProfit.className = `privacy-sensitive ${exitedProfit >= 0 ? 'text-green' : 'text-magenta'}`;
-    const profitOperator = exitedProfit >= 0 ? '+' : '−';
-    assetsDetailsWithdrawCheck.textContent = `$${formatMoney(s.totalWithdraw)} = $${formatMoney(exitedPrincipal)} ${profitOperator} $${formatMoney(Math.abs(exitedProfit))}`;
-    assetsDetailsProfitCheck.textContent = `${signedMoney(s.profit)} = ${signedMoney(s.activeProfit)} ${profitOperator} $${formatMoney(Math.abs(exitedProfit))}`;
-    const roundingCents = Math.round(s.profit * 100) - Math.round(s.activeProfit * 100) - exitedProfitCents;
-    if (roundingCents !== 0) {
-      assetsDetailsProfitCheck.textContent += ` ${roundingCents > 0 ? '+' : '−'} $${formatMoney(Math.abs(roundingCents) / 100)}（分位舍入差）`;
-    }
+    window.FundMetricDetails.renderSummaryDetails(s, { latestValuationDate, formatMoney });
   }
 
   // 2. 动态家庭成员资产网格渲染
@@ -687,13 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 加载并渲染美股标的 ATH 历史及收盘价格回调数据
   async function loadTickerAthData() {
-    const container = document.getElementById('ticker-ath-cards-container');
     return window.FundTickerPanel.load({
-      container,
+      container: $('ticker-ath-cards-container'),
       api: Api,
       ui: { escapeHtml }
     });
   }
-
-
 });

@@ -1,21 +1,25 @@
 /* 全局毛玻璃面板 */
 .glass-panel {
-  background:
-    radial-gradient(ellipse 85% 55% at 8% 0%, rgba(var(--color-primary-rgb), 0.045), transparent 72%),
-    var(--grad-panel);
-  border: 1px solid var(--color-panel-border);
-  border-radius: 20px;
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 22px;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
   padding: 24px;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--glass-shadow);
+  box-shadow: 0 18px 42px -24px rgba(36, 62, 90, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: transform 0.35s var(--spring-ease), background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s var(--smooth-ease);
 }
 
-/* Metric cards reserve ::before for their responsive divider. */
-.premium-border:not(.metric-card)::before {
+body.theme-dark .glass-panel {
+  background: rgba(15, 18, 30, 0.68);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Metric cards reserve ::before for their responsive divider; glass panels omit the border mask. */
+.premium-border:not(.metric-card):not(.glass-panel)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -65,9 +69,9 @@
 }
 
 .badge-green {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-green);
-  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(var(--color-primary-rgb), 0.08);
+  color: var(--color-primary);
+  border-color: rgba(var(--color-primary-rgb), 0.18);
 }
 
 /* 顶部指标卡片 */
@@ -601,31 +605,19 @@
   .nav-calculation-summary {
     gap: 12px;
   }
-}
 
-@media (max-width: 520px) {
   .return-details-grid {
     grid-template-columns: 1fr;
   }
 }
 
-
-.bg-cyan-soft {
-  background: rgba(0, 242, 254, 0.1);
-  color: var(--color-cyan);
-  border: 1px solid rgba(0, 242, 254, 0.15);
-}
-
-.bg-blue-soft {
-  background: rgba(59, 130, 246, 0.1);
-  color: var(--color-blue);
-  border: 1px solid rgba(59, 130, 246, 0.15);
-}
-
+/* Decorative icon containers are neutral; colour is reserved for data semantics. */
+.bg-cyan-soft,
+.bg-blue-soft,
 .bg-magenta-soft {
-  background: rgba(244, 63, 94, 0.1);
-  color: var(--color-magenta);
-  border: 1px solid rgba(244, 63, 94, 0.15);
+  background: rgba(var(--color-primary-rgb), 0.06);
+  color: var(--color-primary);
+  border: 1px solid var(--color-panel-border);
 }
 
 /* Hover details retain the panel layout and use the shared tooltip material. */

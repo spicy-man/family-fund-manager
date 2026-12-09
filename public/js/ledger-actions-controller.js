@@ -1,8 +1,19 @@
 (function () {
-  function create({ elements, api, getState, loadAllData, notifications, modal, customSelect,
+  function create({ elements = {}, api, getState, loadAllData, notifications, modal, customSelect,
     prepareEdit, getLatestValuationDate, formatMoney }) {
-    const { ledgerTbody, editEventId, editEventType, editDate, editRemark, editMember,
-      editAmount, editCnhAmount, editFromMember, editToMember, editCnhRate, editEventModal } = elements;
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const ledgerTbody = el('ledgerTbody', 'ledger-tbody');
+    const editEventId = el('editEventId', 'edit-event-id');
+    const editEventType = el('editEventType', 'edit-event-type');
+    const editDate = el('editDate', 'edit-date');
+    const editRemark = el('editRemark', 'edit-remark');
+    const editMember = el('editMember', 'edit-member');
+    const editAmount = el('editAmount', 'edit-amount');
+    const editCnhAmount = el('editCnhAmount', 'edit-cnh-amount');
+    const editFromMember = el('editFromMember', 'edit-from-member');
+    const editToMember = el('editToMember', 'edit-to-member');
+    const editCnhRate = el('editCnhRate', 'edit-cnh-rate');
+    const editEventModal = el('editEventModal', 'edit-event-modal');
     const { dismissToast, showToast } = notifications;
     const pendingDeletes = new Map();
     let flushingPromise = null;

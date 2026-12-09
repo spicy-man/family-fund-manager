@@ -220,24 +220,6 @@ body.theme-light .segmented-control__button:hover {
   padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .segmented-control {
-    --segment-active-background: rgba(var(--color-primary-rgb), 0.16);
-    --segment-active-border: rgba(var(--color-primary-rgb), 0.22);
-    border-color: rgba(255, 255, 255, 0.11);
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
-      rgba(15, 18, 30, 0.42);
-    box-shadow:
-      0 5px 16px -12px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  }
-
-  body:not(.theme-light) .segmented-control::before {
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
-  }
-}
-
 body.theme-dark .segmented-control {
   --segment-active-background: rgba(var(--color-primary-rgb), 0.16);
   --segment-active-border: rgba(var(--color-primary-rgb), 0.22);
@@ -334,11 +316,11 @@ body.theme-light .cnh-rate-config {
   color: var(--color-text-muted);
 }
 
-/* --- 流水操作编辑键设计 --- */
-.btn-edit {
+/* --- 流水操作编辑/删除键设计 --- */
+.btn-edit,
+.btn-delete {
   background: transparent;
   border: none;
-  color: var(--color-cyan);
   cursor: pointer;
   padding: 6px;
   border-radius: 6px;
@@ -346,6 +328,10 @@ body.theme-light .cnh-rate-config {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.btn-edit {
+  color: var(--color-cyan);
 }
 
 .btn-edit:hover {
@@ -353,22 +339,8 @@ body.theme-light .cnh-rate-config {
   transform: scale(1.08);
 }
 
-.btn-edit svg {
-  width: 14px;
-  height: 14px;
-}
-
 .btn-delete {
-  background: transparent;
-  border: none;
   color: var(--color-magenta);
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .btn-delete:hover {
@@ -376,6 +348,7 @@ body.theme-light .cnh-rate-config {
   transform: scale(1.08);
 }
 
+.btn-edit svg,
 .btn-delete svg {
   width: 14px;
   height: 14px;
@@ -640,13 +613,6 @@ body.theme-light .btn-sync-rate:hover {
   height: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .checkbox-inline input[type="checkbox"] {
-    --checkbox-surface: rgba(255, 255, 255, 0.07);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-}
-
 body.theme-dark .checkbox-inline input[type="checkbox"] {
   --checkbox-surface: rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -781,29 +747,6 @@ body.theme-dark .checkbox-inline input[type="checkbox"] {
 }
 
 /* The dock is the floating control layer; cards below it remain quiet content surfaces. */
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .chart-controls-dock,
-  body:not(.theme-light) .ticker-ath-cards,
-  body:not(.theme-light) .ledger-section .table-container,
-  body:not(.theme-light) .metrics-grid,
-  body:not(.theme-light) .member-card {
-    border-color: rgba(255, 255, 255, 0.11);
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
-      rgba(15, 18, 30, 0.42);
-    box-shadow:
-      0 0 20px rgba(0, 0, 0, 0.22),
-      0 14px 34px -24px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  }
-
-  body:not(.theme-light) .trend-stat-card {
-    border-color: transparent;
-    background: transparent;
-    box-shadow: none;
-  }
-}
-
 body.theme-dark .chart-controls-dock,
 body.theme-dark .ticker-ath-cards,
 body.theme-dark .ledger-section .table-container,

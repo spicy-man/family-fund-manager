@@ -1,14 +1,32 @@
 (function () {
-  function init({ elements, modal, segmentedControl, navigation, switchOperationView, formController, management, getAllocationChart, saveMemberSettings = async () => true }) {
-    const {
-      backupModal, btnCloseModal, principlesModal, btnClosePrinciplesModal,
-      memberModal, btnCloseMemberModal, btnSaveMemberSettings,
-      editEventModal, btnCloseEditModal, tickerConfigModal, btnCloseTickerConfigModal,
-      settlementPreviewModal, btnCloseSettlementPreview, btnCancelSettlement,
-      memberViewTabs, membersGridContainer, btnTabTx, btnTabVal, btnTabTf,
-      btnTabSettle, formTransaction, formValuation, formTransfer, formSettlement,
-      inputCnhRate, tfRate
-    } = elements;
+  function init({ elements = {}, modal, segmentedControl, navigation, switchOperationView, formController, management, getAllocationChart, saveMemberSettings = async () => true }) {
+    const el = (key, id) => elements[key] ?? document.getElementById(id);
+    const backupModal = el('backupModal', 'backup-modal');
+    const btnCloseModal = el('btnCloseModal', 'btn-close-modal');
+    const principlesModal = el('principlesModal', 'principles-modal');
+    const btnClosePrinciplesModal = el('btnClosePrinciplesModal', 'btn-close-principles-modal');
+    const memberModal = el('memberModal', 'member-modal');
+    const btnCloseMemberModal = el('btnCloseMemberModal', 'btn-close-member-modal');
+    const btnSaveMemberSettings = el('btnSaveMemberSettings', 'btn-save-member-settings');
+    const editEventModal = el('editEventModal', 'edit-event-modal');
+    const btnCloseEditModal = el('btnCloseEditModal', 'btn-close-edit-modal');
+    const tickerConfigModal = el('tickerConfigModal', 'ticker-config-modal');
+    const btnCloseTickerConfigModal = el('btnCloseTickerConfigModal', 'btn-close-ticker-config-modal');
+    const settlementPreviewModal = el('settlementPreviewModal', 'settlement-preview-modal');
+    const btnCloseSettlementPreview = el('btnCloseSettlementPreview', 'btn-close-settlement-preview');
+    const btnCancelSettlement = el('btnCancelSettlement', 'btn-cancel-settlement');
+    const memberViewTabs = elements.memberViewTabs ?? document.querySelector('.tab-buttons');
+    const membersGridContainer = el('membersGridContainer', 'members-grid-container');
+    const btnTabTx = el('btnTabTx', 'tab-btn-tx');
+    const btnTabVal = el('btnTabVal', 'tab-btn-val');
+    const btnTabTf = el('btnTabTf', 'tab-btn-tf');
+    const btnTabSettle = el('btnTabSettle', 'tab-btn-settle');
+    const formTransaction = el('formTransaction', 'form-transaction');
+    const formValuation = el('formValuation', 'form-valuation');
+    const formTransfer = el('formTransfer', 'form-transfer');
+    const formSettlement = el('formSettlement', 'form-settlement');
+    const inputCnhRate = el('inputCnhRate', 'input-cnh-rate');
+    const tfRate = el('tfRate', 'tf-rate');
 
     modal.bindAccessible(backupModal, btnCloseModal);
     modal.bindAccessible(principlesModal, btnClosePrinciplesModal);

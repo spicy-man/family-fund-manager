@@ -1,9 +1,14 @@
 (function () {
-  function init({ elements, api, modal, loadAllData, renderMembersEditorList, showToast }) {
-    const {
-      memberModal, backupModal, formAddMember, newMemberName,
-      btnTriggerUpload, fileImport, fileNameLabel, btnConfirmImport
-    } = elements;
+  function init({ elements = {}, api, modal, loadAllData, renderMembersEditorList, showToast }) {
+    const el = (key, id) => elements[key] ?? document.getElementById(id);
+    const memberModal = el('memberModal', 'member-modal');
+    const backupModal = el('backupModal', 'backup-modal');
+    const formAddMember = el('formAddMember', 'form-add-member');
+    const newMemberName = el('newMemberName', 'new-member-name');
+    const btnTriggerUpload = el('btnTriggerUpload', 'btn-trigger-upload');
+    const fileImport = el('fileImport', 'file-import');
+    const fileNameLabel = el('fileNameLabel', 'file-name-label');
+    const btnConfirmImport = el('btnConfirmImport', 'btn-confirm-import');
     const openMembersPanel = () => {
       renderMembersEditorList();
       modal.open(memberModal);

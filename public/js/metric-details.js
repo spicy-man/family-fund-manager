@@ -106,6 +106,63 @@
       ? `${stats.start} 至 ${stats.end} · 成立以来` : '暂无净值历史';
   }
 
+  function renderSummaryDetails(s, { latestValuationDate, formatMoney }) {
+    const activeRate = Number.isFinite(s.activeProfitRate) ? s.activeProfitRate : null;
+    const cnhActiveRate = Number.isFinite(s.cnhActiveProfitRate) ? s.cnhActiveProfitRate : null;
+    const signedRate = rate => `${rate > 0 ? '+' : ''}${rate.toFixed(2)}%`;
+    const signedMoney = amount => `${amount >= 0 ? '+' : '-'}$${formatMoney(Math.abs(amount))}`;
+    const setText = (id, text) => { document.getElementById(id).textContent = text; };
+    const setSignedMoney = (id, amount) => {
+      const element = document.getElementById(id);
+      element.textContent = signedMoney(amount);
+      element.className = `privacy-sensitive ${amount >= 0 ? 'text-green' : 'text-magenta'}`;
+    };
+    const renderRate = (id, rate) => {
+      const element = document.getElementById(id);
+      element.textContent = rate === null ? '—' : signedRate(rate);
+      element.className = `privacy-sensitive${rate === null ? '' : rate >= 0 ? ' text-green' : ' text-magenta'}`;
+    };
+
+    setText('assets-details-principal', `$${formatMoney(s.remainingPrincipal)}`);
+    setSignedMoney('assets-details-active-profit', s.activeProfit);
+    setText('assets-details-total', `$${formatMoney(s.totalNAV)}`);
+    setText('assets-details-cnh', `≈ ¥${formatMoney(s.cnhTotalNAV)}`);
+    setText('assets-details-rate', `1 USD = ${s.cnhRate.toFixed(4)} CNH`);
+    setText('assets-details-valuation-date', latestValuationDate || '暂无估值');
+    const activeProfitOperator = s.activeProfit >= 0 ? '+' : '−';
+    const assetsDetailsCheck = document.getElementById('assets-details-check');
+    assetsDetailsCheck.textContent = `$${formatMoney(s.totalNAV)} = $${formatMoney(s.remainingPrincipal)} ${activeProfitOperator} $${formatMoney(Math.abs(s.activeProfit))}`;
+    const assetsRoundingCents = Math.round(s.totalNAV * 100) - Math.round(s.remainingPrincipal * 100) - Math.round(s.activeProfit * 100);
+    if (assetsRoundingCents !== 0) {
+      assetsDetailsCheck.textContent += ` ${assetsRoundingCents > 0 ? '+' : '−'} $${formatMoney(Math.abs(assetsRoundingCents) / 100)}（分位舍入差）`;
+    }
+
+    renderRate('return-details-active-rate', activeRate);
+    renderRate('return-details-cnh-active-rate', cnhActiveRate);
+    renderRate('return-details-history-rate', s.totalDeposit > 0 ? s.profitRate : null);
+    renderRate('return-details-cnh-history-rate', s.cnhTotalDeposit > 0 ? s.cnhProfitRate : null);
+    setText('assets-details-cnh-history-profit', `CNH累计收益（含汇率）：${s.cnhProfit >= 0 ? '+' : '−'}¥${formatMoney(Math.abs(s.cnhProfit))}`);
+    setSignedMoney('assets-details-history-profit', s.profit);
+    setText('assets-details-total-deposit', `$${formatMoney(s.totalDeposit)}`);
+    setText('assets-details-total-withdraw', `$${formatMoney(s.totalWithdraw)}`);
+
+    // Reconcile the displayed cents, avoiding floating-point subtraction noise.
+    const exitedPrincipalCents = Math.round(s.totalDeposit * 100) - Math.round(s.remainingPrincipal * 100);
+    const exitedProfitCents = Math.round(s.totalWithdraw * 100) - exitedPrincipalCents;
+    const exitedPrincipal = exitedPrincipalCents / 100;
+    const exitedProfit = exitedProfitCents / 100;
+    setText('assets-details-exited-principal', `$${formatMoney(exitedPrincipal)}`);
+    setSignedMoney('assets-details-exited-profit', exitedProfit);
+    const profitOperator = exitedProfit >= 0 ? '+' : '−';
+    setText('assets-details-withdraw-check', `$${formatMoney(s.totalWithdraw)} = $${formatMoney(exitedPrincipal)} ${profitOperator} $${formatMoney(Math.abs(exitedProfit))}`);
+    const assetsDetailsProfitCheck = document.getElementById('assets-details-profit-check');
+    assetsDetailsProfitCheck.textContent = `${signedMoney(s.profit)} = ${signedMoney(s.activeProfit)} ${profitOperator} $${formatMoney(Math.abs(exitedProfit))}`;
+    const roundingCents = Math.round(s.profit * 100) - Math.round(s.activeProfit * 100) - exitedProfitCents;
+    if (roundingCents !== 0) {
+      assetsDetailsProfitCheck.textContent += ` ${roundingCents > 0 ? '+' : '−'} $${formatMoney(Math.abs(roundingCents) / 100)}（分位舍入差）`;
+    }
+  }
+
   function bind(card, panel, closeButton) {
     const surface = panel.querySelector('.modal-content') || panel;
     let hideTimer;
@@ -220,5 +277,5 @@
     }, true);
   }
 
-  window.FundMetricDetails = { calculate, render, bind };
+  window.FundMetricDetails = { calculate, render, renderSummaryDetails, bind };
 })();

@@ -1,6 +1,5 @@
 /*
  * 家庭基金账目管理系统 - Premium CSS Design System
- * 风格：Premium Dark Glassmorphism (高端暗黑毛玻璃风格)
  */
 /* --- 默认明亮毛玻璃主题 (Light Mode - Standard) --- */
 :root {
@@ -15,14 +14,15 @@
   --fixed-panel-gutter: var(--layout-margin);
   --fixed-panel-top: var(--layout-margin);
   --color-bg: #f4f6fa;
-  --ambient-bg: radial-gradient(ellipse 62% 48% at 8% 100%, rgba(188, 223, 255, 0.72) 0%, rgba(222, 240, 255, 0.36) 34%, transparent 72%), radial-gradient(ellipse 50% 38% at 45% 0%, rgba(255, 237, 177, 0.52) 0%, rgba(255, 247, 218, 0.26) 42%, transparent 76%);
+  --ambient-bg: radial-gradient(ellipse 70% 58% at 8% 100%, rgba(10, 99, 184, 0.10), transparent 72%);
   --color-panel-bg: rgba(255, 255, 255, 0.45);
   --color-panel-border: rgba(0, 0, 0, 0.07);
 
   --color-primary: #0a63b8;
   --color-primary-rgb: 10, 99, 184;
-  --color-cyan: #0a63b8;
-  --color-blue: #5856d6;
+  --color-cyan: var(--color-primary);
+  --color-blue: var(--color-primary);
+  --color-purple: var(--color-primary);
   /* Positive/negative values share these tokens everywhere in the product. */
   --color-positive: #248a3d;
   --color-negative: #d70015;
@@ -37,16 +37,21 @@
   --series-ndx: #f38180;
   --series-custom: #18a999;
   --series-custom2: #9b6bdf;
-  --color-purple: #5856d6;
 
   --color-text-main: #1f2937;
   --color-heading: #2b3850;
   --color-text-muted: #4b5563;
 
   --grad-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 244, 248, 0.78) 100%);
-
-  /* 光源位于顶部：阴影正向向下 (Y+), 顶部 1px 高光切线 (inset 0 1px 0) */
   --glass-shadow: 0 8px 24px -6px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --surface-1-border: rgba(72, 94, 119, 0.105);
+  --surface-1-background: rgba(253, 254, 255, 0.91);
+  --surface-2-background: rgba(253, 254, 255, 0.34);
+  --surface-1-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.46),
+    0 0 28px rgba(43, 65, 91, 0.075),
+    0 18px 42px -24px rgba(var(--color-primary-rgb), 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
 
   --input-bg: rgba(0, 0, 0, 0.025);
   --option-bg: #ffffff;
@@ -59,120 +64,40 @@
   --color-card-divider: rgba(0, 0, 0, 0.05);
 }
 
-/* --- 系统偏好深色主题自动触发 (Auto Dark Mode) --- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #090a0f;
-    --ambient-bg: radial-gradient(ellipse 62% 48% at 8% 100%, rgba(20, 85, 160, 0.34) 0%, transparent 70%), radial-gradient(ellipse 50% 38% at 45% 0%, rgba(130, 79, 171, 0.22) 0%, transparent 74%);
-    --color-panel-bg: rgba(20, 22, 33, 0.55);
-    --color-panel-border: rgba(255, 255, 255, 0.08);
-
-    --color-primary: #0a84ff;
-    --color-primary-rgb: 10, 132, 255;
-    --color-cyan: #0a84ff;
-    --color-blue: #5e5ce6;
-    --color-positive: #30d158;
-    --color-negative: #ff453a;
-    --color-positive-rgb: 48, 209, 88;
-    --color-negative-rgb: 255, 69, 58;
-    --color-green: var(--color-positive);
-    --color-magenta: var(--color-negative);
-    --series-assets: #5a57cc;
-    --series-nav: #2c61b6;
-    --series-sp500: #f0bf3b;
-    --series-ndx: #f38180;
-    --series-custom: #40c8b5;
-    --series-custom2: #b58af0;
-    --color-purple: #5e5ce6;
-
-    --color-text-main: #f3f4f6;
-    --color-heading: #e5eaf2;
-    --color-text-muted: #9ca3af;
-
-    --grad-panel: linear-gradient(180deg, rgba(25, 27, 43, 0.88) 0%, rgba(13, 14, 22, 0.88) 100%);
-
-    /* 深色物理阴影：正向向下沉降 + 顶部纯净微光切线 */
-    --glass-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-    --input-bg: rgba(255, 255, 255, 0.035);
-    --option-bg: #12141c;
-
-    /* Card styles */
-    --color-card-divider: rgba(255, 255, 255, 0.06);
-  }
-}
-
-/* --- 手工强行切主题类 (Explicit Overrides) --- */
-body.theme-light {
-  --color-bg: #f4f6fa;
-  --ambient-bg: radial-gradient(ellipse 62% 48% at 8% 100%, rgba(188, 223, 255, 0.72) 0%, rgba(222, 240, 255, 0.36) 34%, transparent 72%), radial-gradient(ellipse 50% 38% at 45% 0%, rgba(255, 237, 177, 0.52) 0%, rgba(255, 247, 218, 0.26) 42%, transparent 76%);
-  --color-panel-bg: rgba(255, 255, 255, 0.45);
-  --color-panel-border: rgba(0, 0, 0, 0.07);
-
-  --color-primary: #0a63b8;
-  --color-primary-rgb: 10, 99, 184;
-  --color-cyan: #0a63b8;
-  --color-blue: #5856d6;
-  --color-positive: #248a3d;
-  --color-negative: #d70015;
-  --color-positive-rgb: 36, 138, 61;
-  --color-negative-rgb: 215, 0, 21;
-  --color-green: var(--color-positive);
-  --color-magenta: var(--color-negative);
-  --series-assets: #5a57cc;
-  --series-nav: #2c61b6;
-  --series-sp500: #f0bf3b;
-  --series-ndx: #f38180;
-  --series-custom: #18a999;
-  --series-custom2: #9b6bdf;
-  --color-purple: #5856d6;
-
-  --color-text-main: #1f2937;
-  --color-heading: #2b3850;
-  --color-text-muted: #4b5563;
-
-  --grad-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 244, 248, 0.78) 100%);
-
-  --glass-shadow: 0 8px 24px -6px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-
-  --input-bg: rgba(0, 0, 0, 0.025);
-  --option-bg: #ffffff;
-
-  /* Card styles */
-  --color-card-divider: rgba(0, 0, 0, 0.05);
-}
-
+/* --- 深色主题 (theme-manager.js 始终维护 body.theme-light / body.theme-dark) --- */
 body.theme-dark {
   --color-bg: #090a0f;
-  --ambient-bg: radial-gradient(ellipse 62% 48% at 8% 100%, rgba(20, 85, 160, 0.34) 0%, transparent 70%), radial-gradient(ellipse 50% 38% at 45% 0%, rgba(130, 79, 171, 0.22) 0%, transparent 74%);
+  --ambient-bg: radial-gradient(ellipse 70% 58% at 8% 100%, rgba(10, 132, 255, 0.16), transparent 72%);
   --color-panel-bg: rgba(20, 22, 33, 0.55);
   --color-panel-border: rgba(255, 255, 255, 0.08);
 
   --color-primary: #0a84ff;
   --color-primary-rgb: 10, 132, 255;
-  --color-cyan: #0a84ff;
-  --color-blue: #5e5ce6;
+  --color-cyan: var(--color-primary);
+  --color-blue: var(--color-primary);
+  --color-purple: var(--color-primary);
   --color-positive: #30d158;
   --color-negative: #ff453a;
   --color-positive-rgb: 48, 209, 88;
   --color-negative-rgb: 255, 69, 58;
   --color-green: var(--color-positive);
   --color-magenta: var(--color-negative);
-  --series-assets: #5a57cc;
-  --series-nav: #2c61b6;
-  --series-sp500: #f0bf3b;
-  --series-ndx: #f38180;
   --series-custom: #40c8b5;
   --series-custom2: #b58af0;
-  --color-purple: #5e5ce6;
 
   --color-text-main: #f3f4f6;
   --color-heading: #e5eaf2;
   --color-text-muted: #9ca3af;
 
   --grad-panel: linear-gradient(180deg, rgba(25, 27, 43, 0.88) 0%, rgba(13, 14, 22, 0.88) 100%);
-
   --glass-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --surface-1-border: rgba(255, 255, 255, 0.1);
+  --surface-1-background: rgba(27, 30, 41, 0.73);
+  --surface-2-background: rgba(42, 44, 55, 0.45);
+  --surface-1-shadow:
+    0 0 24px rgba(0, 0, 0, 0.25),
+    0 18px 42px -24px rgba(var(--color-primary-rgb), 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 
   --input-bg: rgba(255, 255, 255, 0.035);
   --option-bg: #12141c;

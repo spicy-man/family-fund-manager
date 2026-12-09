@@ -1,9 +1,12 @@
 (function () {
-  function init({ elements, api, modal, escapeHtml, showToast, loadTickerAthData, SortableClass = window.Sortable }) {
-    const {
-      btnRefreshTickers, btnConfigTickers, tickerConfigModal,
-      tickerConfigList, btnAddTickerRow, btnSaveTickerConfig
-    } = elements;
+  function init({ elements = {}, api, modal, escapeHtml, showToast, loadTickerAthData, SortableClass = window.Sortable }) {
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const btnRefreshTickers = el('btnRefreshTickers', 'btn-refresh-tickers');
+    const btnConfigTickers = el('btnConfigTickers', 'btn-config-tickers');
+    const tickerConfigModal = el('tickerConfigModal', 'ticker-config-modal');
+    const tickerConfigList = el('tickerConfigList', 'ticker-config-list');
+    const btnAddTickerRow = el('btnAddTickerRow', 'btn-add-ticker-row');
+    const btnSaveTickerConfig = el('btnSaveTickerConfig', 'btn-save-ticker-config');
     const Api = api;
     const { open: openModal, close: closeModal } = modal;
     const Sortable = SortableClass;

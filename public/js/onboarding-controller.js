@@ -1,6 +1,10 @@
 (function () {
-  function init({ elements, modal, management, isDemoMode = false }) {
-    const { onboardingModal, btnStartLedger, btnSwitchLedger, ledgerSelect } = elements;
+  function init({ elements = {}, modal, management, isDemoMode = false }) {
+    const el = (key, id) => elements[key] ?? (typeof document !== 'undefined' ? document.getElementById?.(id) : undefined);
+    const onboardingModal = el('onboardingModal', 'onboarding-modal');
+    const btnStartLedger = el('btnStartLedger', 'btn-start-ledger');
+    const btnSwitchLedger = el('btnSwitchLedger', 'btn-onboarding-switch-ledger');
+    const ledgerSelect = el('ledgerSelect', 'ledger-select');
     let dismissed = false;
 
     modal.bindAccessible(onboardingModal);

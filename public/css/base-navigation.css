@@ -361,19 +361,6 @@ body.theme-dark .app-sidebar {
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .app-sidebar {
-    border-color: rgba(255, 255, 255, 0.1);
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
-      rgba(15, 18, 30, 0.72);
-    box-shadow:
-      0 0 24px rgba(0, 0, 0, 0.25),
-      0 18px 42px -24px rgba(var(--color-primary-rgb), 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-}
-
 /* 高端数字字体 */
 .font-outfit {
   font-family: 'Outfit Variable', 'Outfit', sans-serif;
@@ -478,7 +465,7 @@ body.theme-dark .app-sidebar {
   --toolbar-control-height: 38px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 

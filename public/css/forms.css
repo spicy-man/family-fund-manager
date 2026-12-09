@@ -365,18 +365,6 @@ input[type="date"],
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  body:not(.theme-light) .custom-select__menu {
-    border-color: rgba(255, 255, 255, 0.13);
-    background:
-      linear-gradient(145deg, rgba(37, 43, 58, 0.94), rgba(18, 22, 34, 0.92)),
-      rgba(15, 18, 30, 0.95);
-    box-shadow:
-      0 24px 52px -18px rgba(0, 0, 0, 0.72),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-}
-
 body.theme-dark .custom-select__menu {
   border-color: rgba(255, 255, 255, 0.13);
   background:
@@ -479,18 +467,31 @@ input:not([type="date"]):user-invalid {
   color: var(--color-text-main);
 }
 
-.type-selector-grid #t-select-deposit:checked+.selector-btn {
-  background: rgba(var(--color-positive-rgb), 0.1);
-  border-color: rgba(var(--color-positive-rgb), 0.7);
+/* Money direction is semantic: green for deposits, red for withdrawals. */
+.type-selector-grid #t-select-deposit:checked + .selector-btn {
+  background: rgba(var(--color-positive-rgb), 0.08);
+  border-color: rgba(var(--color-positive-rgb), 0.55);
   color: var(--color-positive);
   box-shadow: none;
 }
 
-.type-selector-grid #t-select-withdraw:checked+.selector-btn {
-  background: rgba(var(--color-primary-rgb), 0.1);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  box-shadow: 0 2px 10px rgba(var(--color-primary-rgb), 0.1);
+.type-selector-grid #t-select-withdraw:checked + .selector-btn {
+  background: rgba(var(--color-negative-rgb), 0.08);
+  border-color: rgba(var(--color-negative-rgb), 0.55);
+  color: var(--color-negative);
+  box-shadow: none;
+}
+
+.type-selector-grid #t-select-deposit:not(:checked) + .selector-btn:hover {
+  background: rgba(var(--color-positive-rgb), 0.06);
+  border-color: rgba(var(--color-positive-rgb), 0.34);
+  color: var(--color-positive);
+}
+
+.type-selector-grid #t-select-withdraw:not(:checked) + .selector-btn:hover {
+  background: rgba(var(--color-negative-rgb), 0.06);
+  border-color: rgba(var(--color-negative-rgb), 0.34);
+  color: var(--color-negative);
 }
 
 .selector-btn:focus-visible,
@@ -506,8 +507,8 @@ input:not([type="date"]):user-invalid {
 
 /* 信息提示框 */
 .info-alert {
-  background: rgba(59, 130, 246, 0.05);
-  border: 1px solid rgba(59, 130, 246, 0.15);
+  background: rgba(var(--color-primary-rgb), 0.05);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.16);
   border-radius: 12px;
   padding: 10px 14px;
   display: flex;

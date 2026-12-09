@@ -4,9 +4,19 @@ const { mergeSettlementLedger } = require('../../lib/settlement-ledger');
 const { materializeBenchmarkCaches } = require('../../lib/market-history');
 const { ApiError, InputError, NotFoundError } = require('../../lib/api-errors');
 const { combineLedgers } = require('../../lib/combined-overview');
-const { DEFAULT_PERFORMANCE_FEE_CONFIG } = require('../../lib/performance-fee-policy');
+const { isSecondaryLedgerId } = require('../../lib/ledger-id');
+const { isValidDate } = require('../../lib/date-utils');
+const {
+  MAX_LEDGERS,
+  normalizeRemark,
+  normalizeMemberName,
+  normalizeLedgerName,
+  resolveLedgerSelection,
+  stripSettlementEvents,
+  buildReplayDb,
+  createInitialLedgerDb
+} = require('../../lib/ledger-shared');
 const { version } = require('../../package.json');
-const { generateMemberId } = require('../../lib/member-id');
 const clone = value => JSON.parse(JSON.stringify(value));
 const STORAGE_KEY = 'family_fund_demo_sandbox_v1';
 
@@ -18,7 +28,7 @@ function createSandbox(seed, storage) {
       state = saved.state;
       calculateStateFromDb(mergeSettlementLedger(state.db, state.settlements));
       for (const [id, entry] of Object.entries(state.ledgers || {})) {
-        if (!/^ledger-[2-9]$|^ledger-[1-9][0-9]{1,2}$/.test(id) || typeof entry.name !== 'string' ||
+        if (!isSecondaryLedgerId(id) || typeof entry.name !== 'string' ||
             !entry.name.trim() || entry.name.length > 50) throw new Error('Invalid saved ledger');
         calculateStateFromDb(mergeSettlementLedger(entry.db, entry.settlements));
       }
@@ -45,7 +55,7 @@ function createSandbox(seed, storage) {
     const current = ledger();
     const caches = materializeBenchmarkCaches(current.db.events.map(event => event.date), state.marketHistory,
       [state.config.customBenchmark, state.config.customBenchmark2], current.db.benchmarkClosePolicy || 'previous');
-    return mergeSettlementLedger(clone({ ...current.db, ...state.config, ...caches,
+    return buildReplayDb(clone({ ...current.db, ...state.config, ...caches,
       cnhRate: state.cnhRate, marketHistory: state.marketHistory }), clone(current.settlements));
   };
   const supported = new Set(Object.keys(seed.tickerCache.tickers));
@@ -63,20 +73,13 @@ function createSandbox(seed, storage) {
     state.customBenchmarkCache = caches.customBenchmarkCache;
     save();
   }
-  const isValidDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date + 'T00:00:00Z')) && new Date(date + 'T00:00:00Z').toISOString().slice(0, 10) === date;
-  function normalizeText(value, maximum, fallback = '') {
-    if (value === undefined || value === null) return fallback;
-    if (typeof value !== 'string' || value.trim().length > maximum) throw new InputError(`文本最长为 ${maximum} 个字符。`);
-    return value.trim();
-  }
   const deps = {
     readDb, readConfig, calculateStateFromDb, getStoredMemberIds: storedMemberIds,
     getState: () => calculateStateFromDb(readDb()),
     writeDb: db => {
       const { members, performanceFee, benchmarkClosePolicy, lastEventSequence } = db;
       ledger().db = clone({ members, performanceFee, benchmarkClosePolicy, lastEventSequence,
-        events: db.events.filter(event => !['performance_settlement', 'performance_settlement_reversal'].includes(event.type)) });
+        events: stripSettlementEvents(db.events) });
       save();
     },
     readSettlements: () => clone(ledger().settlements),
@@ -92,13 +95,7 @@ function createSandbox(seed, storage) {
       if (activeId === 'default') state.config = clone(config);
       ledger().settlements = clone(settlements); save();
     },
-    ensureIndexCache, isValidDate,
-    normalizeRemark: (text, fallback) => normalizeText(text, 500, fallback),
-    normalizeMemberName: name => {
-      const normalized = normalizeText(name, 50);
-      if (!normalized) throw new InputError('成员姓名不能为空。');
-      return normalized;
-    },
+    ensureIndexCache, isValidDate, normalizeRemark, normalizeMemberName,
     fetchCnhRateFromApi: async () => seed.cnhRate,
     fetchTickerAthData: async config => Object.fromEntries(config.tickers.map(({ ticker }) =>
       [ticker, { ...clone(seed.tickerCache.tickers[ticker]), updatedAt: new Date().toISOString() }])),
@@ -130,25 +127,21 @@ function createSandbox(seed, storage) {
       } finally { activeId = selected; }
     }
     if (method !== 'POST' && method !== 'PATCH') throw new InputError('体验版不支持此操作。');
-    const name = body?.name;
-    if (typeof name !== 'string' || !name.trim() || name.trim().length > 50) {
-      throw new InputError('账本名称长度必须在 1 到 50 个字符之间。');
-    }
+    const name = normalizeLedgerName(body?.name);
     if (pathname === '/api/ledgers' && method === 'POST') {
-      if (listLedgers().length >= 100) throw new InputError('最多可创建 100 个账本。');
+      if (listLedgers().length >= MAX_LEDGERS) throw new InputError(`最多可创建 ${MAX_LEDGERS} 个账本。`);
       let number = 2; while (Object.hasOwn(state.ledgers, 'ledger-' + number)) number++;
       const id = 'ledger-' + number;
-      const used = storedMemberIds();
-      state.ledgers[id] = { name: name.trim(), db: {
-        benchmarkClosePolicy: 'previous', performanceFee: clone(DEFAULT_PERFORMANCE_FEE_CONFIG),
-        members: ['我', '母亲', '父亲'].map(name => ({ id: generateMemberId(used), name, roles: { lp: true, gp: false } })),
-        events: [], lastEventSequence: 0
-      }, settlements: { version: 1, records: [] } };
-      return { id, name: name.trim(), isDefault: false };
+      state.ledgers[id] = {
+        name,
+        db: { ...createInitialLedgerDb(storedMemberIds()), lastEventSequence: 0 },
+        settlements: { version: 1, records: [] }
+      };
+      return { id, name, isDefault: false };
     }
     const id = pathname.slice('/api/ledgers/'.length);
     if (method !== 'PATCH' || !listLedgers().some(entry => entry.id === id)) throw new NotFoundError('账本不存在。');
-    if (id === 'default') state.defaultName = name.trim(); else state.ledgers[id].name = name.trim();
+    if (id === 'default') state.defaultName = name; else state.ledgers[id].name = name;
     return listLedgers().find(entry => entry.id === id);
   }
   let queue = Promise.resolve();
@@ -157,9 +150,7 @@ function createSandbox(seed, storage) {
       const parsed = new URL(url, 'https://demo.invalid');
       const method = (options.method || 'GET').toUpperCase();
       const header = Object.entries(options.headers || {}).find(([key]) => key.toLowerCase() === 'x-ledger-id')?.[1];
-      const query = parsed.searchParams.get('ledger');
-      if (header !== undefined && query !== null && header !== query) throw new InputError('账本选择不一致。');
-      activeId = header ?? query ?? 'default';
+      activeId = resolveLedgerSelection(header, parsed.searchParams.get('ledger'));
       const management = parsed.pathname === '/api/ledgers' || parsed.pathname.startsWith('/api/ledgers/');
       if (!management) ledger();
       let params;

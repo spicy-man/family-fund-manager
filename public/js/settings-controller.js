@@ -1,6 +1,9 @@
 (function () {
-  function create({ elements, showToast }) {
-    const { privacyButtons } = elements;
+  function create({ elements = {}, showToast }) {
+    const privacyButtons = elements.privacyButtons ?? [
+      'btn-overview-privacy-toggle', 'btn-privacy-toggle', 'btn-settlement-privacy-toggle',
+      'btn-statement-privacy-toggle', 'tx-trial-privacy-toggle', 'tf-trial-privacy-toggle'
+    ].map(id => document.getElementById(id));
     let privacyMode = !window.FundDemoMode?.enabled;
     // Consume the one-time state passed by the ledger switcher. Refreshes use the default.
     const privacyStorageKey = 'family_fund_ledger_privacy_transfer';
